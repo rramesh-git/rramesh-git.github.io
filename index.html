@@ -68,6 +68,7 @@
     vertical-align: 0.15em;
     margin-left: 0.5rem;
   }
+  .badge.live { color: var(--accent); border-color: var(--accent); }
   .skills { color: var(--muted); font-size: 0.98rem; }
   .skills li { display: inline; }
   .skills li:not(:last-child)::after { content: " · "; color: var(--border); }
@@ -111,10 +112,10 @@ communicate research findings in an accessible manner.
     <h2>Selected work</h2>
     <ul class="work">
       <li>
-        <h3>Histone Modification Explorer <span class="badge">in development</span></h3>
-        <p>An interactive suite for exploring ENCODE histone ChIP-seq data across human cell
-           types: metagene profiles, peak annotation, and differential enrichment.
-           Python &middot; Snakemake &middot; SQLite &middot; Streamlit.</p>
+        <h3><a href="/explorer/">Histone Modification Explorer</a> <span class="badge live">live</span></h3>
+        <p>An interactive explorer for histone modification ChIP-seq in myelinating glia,
+           rat and human: gene-level signal, differential enrichment, and cross-species
+           conserved binding regions. Rust &middot; Python &middot; Snakemake &middot; SQLite.</p>
       </li>
     </ul>
     <p class="open">Code and notebooks live on <a href="https://github.com/rramesh-git">GitHub</a>.</p>
