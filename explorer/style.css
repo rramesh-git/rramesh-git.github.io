@@ -1,0 +1,95 @@
+:root {
+  --bg: #fafaf9;
+  --panel: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --border: #e7e5e4;
+  --lost: #b91c1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141210;
+    --panel: #1e1b18;
+    --text: #e7e5e4;
+    --muted: #a8a29e;
+    --accent: #2dd4bf;
+    --accent-soft: #134e4a;
+    --border: #2e2a27;
+    --lost: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  border-top: 4px solid var(--accent);
+}
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+header { padding: 1.8rem 0 0; }
+h1 { font-size: 1.7rem; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 0.2rem; }
+h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 2rem 0 0.8rem; }
+.tagline { color: var(--muted); margin: 0 0 1rem; font-size: 0.92rem; }
+
+#tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+#tabs button {
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  padding: 0.45rem 0.95rem; border-radius: 999px; cursor: pointer; font-size: 0.92rem;
+}
+#tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.status { margin: 0.8rem 0 0; font-size: 0.85rem; min-height: 1.2rem; }
+.status.offline { color: var(--lost); }
+.status.online { color: var(--muted); }
+
+.tab { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.2rem 0; }
+.controls { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.controls input, .controls select, .controls button {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 6px; padding: 0.4rem 0.6rem; font-size: 0.92rem;
+}
+.controls button { background: var(--accent); color: #fff; border-color: var(--accent); cursor: pointer; }
+.controls button.ghost, a.ghost {
+  background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 6px; padding: 0.4rem 0.8rem; text-decoration: none; cursor: pointer; font-size: 0.9rem;
+}
+.check { color: var(--muted); font-size: 0.9rem; }
+.hint { color: var(--muted); }
+
+.chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0; }
+.chip {
+  background: var(--accent-soft); border-radius: 999px; padding: 0.15rem 0.7rem;
+  font-size: 0.85rem; color: var(--text);
+}
+.chip b { color: var(--accent); }
+
+table.data { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.88rem; }
+table.data th {
+  text-align: left; color: var(--muted); font-weight: 600; text-transform: uppercase;
+  font-size: 0.72rem; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); padding: 0.4rem 0.5rem;
+}
+table.data td { border-bottom: 1px solid var(--border); padding: 0.35rem 0.5rem; white-space: nowrap; }
+table.data tr:hover td { background: var(--accent-soft); }
+.gained { color: var(--accent); font-weight: 600; }
+.lost { color: var(--lost); font-weight: 600; }
+.ns { color: var(--muted); }
+
+#gene-chart { width: 100%; height: 340px; }
+#volcano { width: 100%; height: 380px; }
+.gene-head { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; margin-bottom: 0.4rem; }
+.gene-head .sym { font-size: 1.3rem; font-weight: 650; }
+.gene-head .coords { color: var(--muted); font-size: 0.88rem; }
+.badge-cons {
+  background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+  padding: 0.15rem 0.7rem; font-size: 0.85rem; font-weight: 600;
+}
+ul.notes { padding-left: 1.1rem; color: var(--muted); font-size: 0.9rem; }
+ul.notes li { margin-bottom: 0.5rem; }
+footer { margin-top: 2.5rem; padding: 1rem 0 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+footer a { color: var(--accent); }
+a { color: var(--accent); }
+.sub { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0 0.6rem; }

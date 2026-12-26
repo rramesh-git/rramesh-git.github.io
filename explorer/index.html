@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histone Modification Explorer</title>
+<meta name="description" content="Cross-species explorer for histone modification ChIP-seq in myelinating glia: Schwann cells and oligodendrocytes, rat and human.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3EH3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Histone Modification Explorer</h1>
+    <p class="tagline">Myelinating glia epigenomics, rat and human: Schwann cells and oligodendrocytes, H3K27me3 / H3K27ac / H3K4me3</p>
+    <nav id="tabs">
+      <button data-tab="gene" class="active">Gene</button>
+      <button data-tab="diff">Differential</button>
+      <button data-tab="cons">Conservation</button>
+      <button data-tab="peaks">Peaks</button>
+      <button data-tab="qc">QC</button>
+    </nav>
+    <div id="status" class="status"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="tab-gene" class="tab">
+    <div class="controls">
+      <select id="gene-organism">
+        <option value="rat">Rat (rn6)</option>
+        <option value="human">Human (hg38)</option>
+      </select>
+      <input id="gene-name" placeholder="Gene symbol, e.g. Mpz, Mbp, Shh, SOX10" size="28" list="gene-suggestions">
+      <datalist id="gene-suggestions"></datalist>
+      <button id="gene-go">Search</button>
+    </div>
+    <div id="gene-result"><p class="hint">Search a gene to see its histone mark signal, overlapping peaks, contrast calls, and cross-species conservation.</p></div>
+    <div id="gene-chart"></div>
+    <div id="gene-tables"></div>
+  </section>
+
+  <section id="tab-diff" class="tab" hidden>
+    <div class="controls">
+      <select id="diff-contrast"></select>
+      <select id="diff-call">
+        <option value="">all calls</option>
+        <option value="gained">gained</option>
+        <option value="lost">lost</option>
+      </select>
+      <input id="diff-search" placeholder="gene filter" size="16">
+      <label class="check"><input type="checkbox" id="diff-orth" checked> conserved genes only</label>
+      <button id="diff-go">Apply</button>
+      <button id="diff-csv" class="ghost">CSV</button>
+    </div>
+    <div id="diff-stats" class="chips"></div>
+    <div id="volcano"></div>
+    <table class="data" id="diff-table">
+      <thead><tr><th>gene</th><th>region</th><th>log2 FC</th><th>q</th><th>call</th><th>mean ref</th><th>mean target</th><th>ortholog</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button id="diff-more" class="ghost">Load more</button>
+  </section>
+
+  <section id="tab-cons" class="tab" hidden>
+    <h2>Rat vs human conserved binding</h2>
+    <table class="data" id="cons-table">
+      <thead><tr><th>pair</th><th>mark</th><th>rat peaks</th><th>lifted</th><th>conserved</th><th>conserved %</th><th>reverse lift</th><th>human coverage</th><th>p</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2>Browse conserved regions (hg38)</h2>
+    <div class="controls">
+      <select id="cons-pair"></select>
+      <select id="cons-mark"></select>
+      <input id="cons-chrom" placeholder="chr1" size="8">
+      <input id="cons-start" placeholder="start" size="10" type="number">
+      <input id="cons-end" placeholder="end" size="10" type="number">
+      <button id="cons-go">Browse</button>
+      <a id="cons-bed" class="ghost" href="#">BED</a>
+    </div>
+    <table class="data" id="cons-regions">
+      <thead><tr><th>chrom</th><th>start</th><th>end</th><th>rat peak</th><th>human peak</th><th>overlap bp</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tab-peaks" class="tab" hidden>
+    <div class="controls">
+      <select id="peaks-track"></select>
+      <input id="peaks-chrom" placeholder="chr1" size="8">
+      <input id="peaks-start" placeholder="start" size="10" type="number">
+      <input id="peaks-end" placeholder="end" size="10" type="number">
+      <button id="peaks-go">Query</button>
+      <a id="peaks-bed" class="ghost" href="#">BED</a>
+    </div>
+    <div id="peaks-meta" class="chips"></div>
+    <table class="data" id="peaks-table">
+      <thead><tr><th>chrom</th><th>start</th><th>end</th><th>name</th><th>score</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tab-qc" class="tab" hidden>
+    <h2>Tracks and provenance</h2>
+    <table class="data" id="qc-tracks">
+      <thead><tr><th>track</th><th>dataset</th><th>mark</th><th>condition</th><th>records</th><th>source</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2>Methods and caveats</h2>
+    <ul id="qc-notes" class="notes"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Data: ENCODE, GEO (GSE63103, GSE64971, GSE84265, GSE84272, GSE42454, GSE232956, GSE239660), UCSC liftOver chains, Ensembl gene annotation.
+    Pipeline: Snakemake + Rust. <a href="https://github.com/rramesh-git/histone-modification-explorer">Source on GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
