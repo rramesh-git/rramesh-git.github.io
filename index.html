@@ -6,6 +6,7 @@
 <title>Raghu Ramesh - Data Scientist</title>
 <meta name="description" content="Raghu Ramesh is a data scientist with a PhD in comparative biomedical science, building bioinformatics pipelines, statistics, and machine learning tools for biological data.">
 <meta name="theme-color" content="#ffffff">
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b91c1c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ERR%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -334,17 +335,31 @@ communicate research findings in an accessible manner.
 <script>
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var els = document.querySelectorAll(".reveal");
+  var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  function addIn(el) { el.classList.add("in"); }
   if (reduced || !("IntersectionObserver" in window)) {
-    els.forEach(function (el) { el.classList.add("in"); });
+    els.forEach(addIn);
     return;
   }
+  function revealVisible() {
+    els.forEach(function (el) {
+      if (el.classList.contains("in")) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 60 && r.bottom > -60) addIn(el);
+    });
+  }
+  window.__revealVisible = revealVisible;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      if (e.isIntersecting) { addIn(e.target); io.unobserve(e.target); }
     });
   }, { threshold: 0.12 });
   els.forEach(function (el) { io.observe(el); });
+  window.addEventListener("scroll", function () {
+    window.requestAnimationFrame(revealVisible);
+  }, { passive: true });
+  setTimeout(revealVisible, 300);
+  setTimeout(revealVisible, 1500);
 })();
 </script>
 </body>
