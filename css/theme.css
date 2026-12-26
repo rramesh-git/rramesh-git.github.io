@@ -5,6 +5,25 @@
 a { color: #dc2626; }
 a:hover, a:focus { color: #b91c1c; }
 
+/* fixed navbar: always near-black for contrast (the stock template ships it
+   transparent-!important / white; out-rank that) */
+.header .navbar { background: #0b0b0d !important; }
+.navbar-inverse .navbar-brand { color: #fafafa; }
+.navbar-inverse .navbar-brand:hover { color: #ffffff; }
+
+/* intro paragraph: the recolor left this tint; zinc reads on white */
+#introText p { color: #52525b; }
+
+/* under-construction banner pinned at the very top */
+.construction-banner {
+  background: #b91c1c;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  padding: 6px 10px;
+}
+
 /* portfolio filter buttons (unstyled in the stock template) */
 #filter ul { list-style: none; padding: 0; }
 #filter ul li { display: inline-block; margin: 0 6px 10px 0; }
@@ -121,4 +140,12 @@ a:hover, a:focus { color: #b91c1c; }
   .skillBox .diagram span { color: #fafafa !important; }
   .btn-theme { background: #ef4444; border-color: #ef4444; }
   .btn-theme:hover, .btn-theme:focus, .btn-theme.current { background: #fca5a5; border-color: #fca5a5; color: #0b0b0d; }
+  /* the stock sheet sets these light backgrounds with ID selectors that beat
+     the class-based dark overrides above; equalize them explicitly */
+  #experience { background: #0b0b0d; }
+  #aboutUs .txtHead { background: #141417; }
+  .tileBox p { background-color: #1c1917; color: #d4d4d8; }
+  footer { background: #141417; border-top-color: #27272a; }
+  #introText p { color: #a1a1aa; }
+  .construction-banner { background: #dc2626; }
 }
