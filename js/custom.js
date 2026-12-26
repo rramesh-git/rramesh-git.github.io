@@ -4,15 +4,17 @@ var customScripts = {
     profile: function () {
         // portfolio
         if ($('.isotopeWrapper').length) {
-            var $container = $('.isotopeWrapper');
-            var $resize = $('.isotopeWrapper').attr('id');
-            // initialize isotope
-            $container.isotope({
-                itemSelector: '.isotopeItem',
-                resizable: false, // disable normal resizing
-                masonry: {
-                    columnWidth: $container.width() / $resize
-                }
+            // one grid per section (portfolio, hobbies); scope filters to their own grid
+            $('.isotopeWrapper').each(function () {
+                var $c = $(this);
+                var cols = parseInt($c.data('cols') || $c.attr('id') || '3', 10) || 3;
+                $c.isotope({
+                    itemSelector: '.isotopeItem',
+                    resizable: false, // disable normal resizing
+                    masonry: {
+                        columnWidth: $c.width() / cols
+                    }
+                });
             });
             $("a[href='#top']").click(function () {
                 $("html, body").animate({ scrollTop: 0 }, "slow");
@@ -21,12 +23,13 @@ var customScripts = {
             $('.navbar-inverse').on('click', 'li a', function () {
                 $('.navbar-inverse .in').addClass('collapse').removeClass('in').css('height', '1px');
             });
-            $('#filter a').click(function () {
-                $('#filter a').removeClass('current');
-                $(this).addClass('current');
-                var selector = $(this).attr('data-filter');
-                $container.isotope({
-                    filter: selector,
+            $('nav li a[data-filter]').click(function () {
+                var $a = $(this);
+                $a.closest('nav').find('a').removeClass('current');
+                $a.addClass('current');
+                var $grid = $a.closest('section').find('.isotopeWrapper');
+                $grid.isotope({
+                    filter: $a.attr('data-filter'),
                     animationOptions: {
                         duration: 1000,
                         easing: 'easeOutQuart',
@@ -36,11 +39,11 @@ var customScripts = {
                 return false;
             });
             $(window).smartresize(function () {
-                $container.isotope({
-                    // update columnWidth to a percentage of container width
-                    masonry: {
-                        columnWidth: $container.width() / $resize
-                    }
+                // update columnWidth to a percentage of container width
+                $('.isotopeWrapper').each(function () {
+                    var $c = $(this);
+                    var cols = parseInt($c.data('cols') || $c.attr('id') || '3', 10) || 3;
+                    $c.isotope({ masonry: { columnWidth: $c.width() / cols } });
                 });
             });
         }
@@ -145,7 +148,7 @@ $('document').ready(function () {
 			textSize: 54,
 			textColor: '#1a1a1a'
 		});
-		$(window).load(function() { 
-			  $('#filter .current').trigger('click');
+		$(window).load(function() {
+			  $('nav li a[data-filter].current').trigger('click');
 		});
 });
