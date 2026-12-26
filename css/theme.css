@@ -140,8 +140,9 @@ a:hover, a:focus { color: #b91c1c; }
   .skillBox .diagram span { color: #fafafa !important; }
   .btn-theme { background: #ef4444; border-color: #ef4444; }
   .btn-theme:hover, .btn-theme:focus, .btn-theme.current { background: #fca5a5; border-color: #fca5a5; color: #0b0b0d; }
-  /* the stock sheet sets these light backgrounds with ID selectors that beat
-     the class-based dark overrides above; equalize them explicitly */
+  /* the stock sheet gives these ID-selector tiled light textures that beat
+     the class-based dark overrides; equalize them */
+  #portfolio, #contactUs { background: #0b0b0d; }
   #experience { background: #0b0b0d; }
   #aboutUs .txtHead { background: #141417; }
   .tileBox p { background-color: #1c1917; color: #d4d4d8; }
