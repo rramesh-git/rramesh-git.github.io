@@ -124,6 +124,86 @@
     color: var(--muted);
     font-size: 0.85rem;
   }
+
+  /* ---- animation layer ---- */
+  .hero-text { animation: fade-in 0.7s ease both; }
+  .hero-art { filter: drop-shadow(0 2px 22px rgba(220, 38, 38, 0.18)); }
+  .hero-art .dendrites, .hero-art .soma { animation: fade-in 0.9s ease both; }
+  .hero-art .nodes circle {
+    transform-box: fill-box; transform-origin: center;
+    animation: fire 3s ease-in-out infinite;
+  }
+  .hero-art .nodes circle:nth-child(2) { animation-delay: 0.25s; }
+  .hero-art .nodes circle:nth-child(3) { animation-delay: 0.5s; }
+  .hero-art .nodes circle:nth-child(4) { animation-delay: 0.75s; }
+  .hero-art .pulse { animation: travel 3.2s linear infinite; }
+  .hero-art .bars rect {
+    transform-box: fill-box; transform-origin: bottom;
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  .hero-art .bars rect:nth-child(2) { animation-delay: 0.52s; }
+  .hero-art .bars rect:nth-child(3) { animation-delay: 0.58s; }
+  .hero-art .bars rect:nth-child(4) { animation-delay: 0.64s; }
+  .hero-art .bars rect:nth-child(5) { animation-delay: 0.70s; }
+  .hero-art .bars rect:nth-child(6) { animation-delay: 0.76s; }
+  .hero-art .trend {
+    stroke-dasharray: 110; stroke-dashoffset: 110;
+    animation: draw 0.9s 1.05s ease-out forwards;
+  }
+  .hero-art .points circle {
+    transform-box: fill-box; transform-origin: center;
+    animation: pop 0.3s ease-out both;
+  }
+  .hero-art .points circle:nth-child(2) { animation-delay: 1.2s; }
+  .hero-art .points circle:nth-child(3) { animation-delay: 1.3s; }
+  .hero-art .points circle:nth-child(4) { animation-delay: 1.4s; }
+  .hero-art .points circle:nth-child(5) { animation-delay: 1.5s; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .cards .reveal:nth-child(2) { transition-delay: 0.12s; }
+
+  .card { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(9, 9, 11, 0.14); }
+  @media (prefers-color-scheme: dark) {
+    .card:hover { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65); }
+  }
+
+  .badge.live { animation: glow 2.6s ease-in-out infinite; }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1.5px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 18%, rgba(0, 0, 0, 0.55), transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 18%, rgba(0, 0, 0, 0.55), transparent 75%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fire {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    8% { opacity: 0.45; transform: scale(1.7); }
+    16% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes travel { from { stroke-dashoffset: 256; } to { stroke-dashoffset: 0; } }
+  @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    50% { box-shadow: 0 0 10px 1px rgba(220, 38, 38, 0.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .hero-art .trend { stroke-dashoffset: 0; }
+    .hero-art .pulse { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -134,32 +214,33 @@
       <p class="tagline">Data scientist &middot; Neuroscientist &middot; Molecular Biologist</p>
     </div>
     <svg class="hero-art" viewBox="0 0 420 220" role="img" aria-label="A myelinated neuron whose axon becomes a rising data chart: from neuroscience to data science">
-      <g fill="none" stroke="var(--brown)" stroke-width="2.5" stroke-linecap="round">
+      <g class="dendrites" fill="none" stroke="var(--brown)" stroke-width="2.5" stroke-linecap="round">
         <path d="M52 100 C34 74 24 62 10 48"/>
         <path d="M54 126 C38 150 30 166 16 182"/>
         <path d="M62 96 C58 70 66 58 78 40"/>
         <path d="M92 115 L282 115"/>
         <path d="M282 115 C296 115 302 110 308 100"/>
       </g>
+      <path class="pulse" d="M92 115 L282 115 C296 115 302 110 308 100" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 240"/>
       <g fill="var(--brown)" opacity="0.9">
         <rect x="102" y="105" width="34" height="20" rx="10"/>
         <rect x="152" y="105" width="34" height="20" rx="10"/>
         <rect x="202" y="105" width="34" height="20" rx="10"/>
         <rect x="252" y="105" width="30" height="20" rx="10"/>
       </g>
-      <g fill="var(--accent)">
+      <g class="nodes" fill="var(--accent)">
         <circle cx="149" cy="115" r="3.2"/>
         <circle cx="199" cy="115" r="3.2"/>
         <circle cx="249" cy="115" r="3.2"/>
         <circle cx="288" cy="115" r="3.2"/>
       </g>
-      <circle cx="70" cy="115" r="22" fill="var(--accent-soft)" stroke="var(--brown)" stroke-width="2"/>
+      <circle class="soma" cx="70" cy="115" r="22" fill="var(--accent-soft)" stroke="var(--brown)" stroke-width="2"/>
       <circle cx="70" cy="115" r="8" fill="var(--brown)" opacity="0.55"/>
       <g fill="none" stroke="var(--muted)" stroke-width="1.2" opacity="0.6">
         <path d="M306 60 L306 148" opacity="0.4"/>
         <path d="M306 148 L412 148" stroke-dasharray="3 5"/>
       </g>
-      <g fill="var(--muted)" opacity="0.45">
+      <g class="bars" fill="var(--muted)" opacity="0.45">
         <rect x="322" y="122" width="9" height="26" rx="2"/>
         <rect x="337" y="108" width="9" height="40" rx="2"/>
         <rect x="352" y="114" width="9" height="34" rx="2"/>
@@ -167,8 +248,8 @@
         <rect x="382" y="102" width="9" height="46" rx="2"/>
         <rect x="397" y="80" width="9" height="68" rx="2"/>
       </g>
-      <polyline points="312 100 332 92 356 100 380 76 406 66" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="var(--accent)">
+      <polyline class="trend" points="312 100 332 92 356 100 380 76 406 66" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="points" fill="var(--accent)">
         <circle cx="312" cy="100" r="3.2"/>
         <circle cx="332" cy="92" r="3.2"/>
         <circle cx="356" cy="100" r="3.2"/>
@@ -180,7 +261,7 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>
+    <p class="reveal">
       Data-driven neuroscientist with over 8 years of experience in bioinformatics, computational analysis,
 and quantitative research. Skilled in analyzing complex, high-dimensional datasets, developing reproducible data analysis
 pipelines, and extracting meaningful insights from genomic and transcriptomic data. Strong background in exploratory data analysis, statistical modeling, and interpretation of complex
@@ -192,7 +273,7 @@ communicate research findings in an accessible manner.
   <section id="work">
     <h2>Selected work</h2>
     <ul class="work">
-      <li>
+      <li class="reveal">
         <h3><a href="/explorer/">Histone Modification Explorer</a> <span class="badge live">live</span></h3>
         <p>An interactive explorer for histone modification ChIP-seq in myelinating glia,
            rat and human: gene-level signal, differential enrichment, and cross-species
@@ -205,14 +286,14 @@ communicate research findings in an accessible manner.
   <section id="featured">
     <h2>Featured</h2>
     <div class="cards">
-      <a class="card" href="https://waisman.wiscweb.wisc.edu/2022/09/16/cells-with-a-superhero-alter-ego-schwann-cells-transform-into-repair-cells-after-nerve-injury-with-help-of-transcription-factor-jun-and-sonic-hedgehog-gene/">
+      <a class="card reveal" href="https://waisman.wiscweb.wisc.edu/2022/09/16/cells-with-a-superhero-alter-ego-schwann-cells-transform-into-repair-cells-after-nerve-injury-with-help-of-transcription-factor-jun-and-sonic-hedgehog-gene/">
         <div class="card-kicker">Waisman Center &middot; UW&ndash;Madison</div>
         <h3>Cells with a superhero alter ego</h3>
         <p>First-author study on how Schwann cells transform into repair cells after nerve
            injury, driven by the transcription factor JUN and the Sonic Hedgehog gene.</p>
         <span class="card-cta">Read the article &rarr;</span>
       </a>
-      <a class="card" href="https://neuronline.sfn.org/scientific-research/21-jneurosci-spotlight-jun-regulation-of-injury-induced-enhancers-in-schwann-cells">
+      <a class="card reveal" href="https://neuronline.sfn.org/scientific-research/21-jneurosci-spotlight-jun-regulation-of-injury-induced-enhancers-in-schwann-cells">
         <div class="card-kicker">Neuro Current &middot; An SfN Journals Podcast</div>
         <h3>JUN Regulation of Injury-Induced Enhancers in Schwann Cells</h3>
         <p>JNeurosci Spotlight interview on the injury-induced enhancer work with
@@ -224,7 +305,7 @@ communicate research findings in an accessible manner.
 
   <section id="skills">
     <h2>Toolkit</h2>
-    <ul class="skills">
+    <ul class="skills reveal">
       <li>Python</li>
       <li>R</li>
       <li>SQL</li>
@@ -239,7 +320,7 @@ communicate research findings in an accessible manner.
   <section id="elsewhere">
     <h2>Elsewhere</h2>
     <!-- Email: <li><a href="mailto:YOU@EXAMPLE.COM">Email</a></li> -->
-    <ul class="links">
+    <ul class="links reveal">
       <li><a href="https://www.linkedin.com/in/raghu-ramesh">LinkedIn</a></li>
       <li><a href="https://github.com/rramesh-git">GitHub</a></li>
     </ul>
@@ -250,5 +331,21 @@ communicate research findings in an accessible manner.
     &copy; 2026 Raghu Ramesh. This site is a single HTML file with no build step &mdash; feel free to view source.
   </footer>
 </main>
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
