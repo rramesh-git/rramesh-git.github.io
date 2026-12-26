@@ -5,29 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raghu Ramesh - Data Scientist</title>
 <meta name="description" content="Raghu Ramesh is a data scientist with a PhD in comparative biomedical science, building bioinformatics pipelines, statistics, and machine learning tools for biological data.">
-<meta name="theme-color" content="#b91c1c">
+<meta name="theme-color" content="#757579">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b91c1c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ERR%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #fbf9f7;
-    --panel: #ffffff;
-    --text: #292524;
-    --muted: #6b6560;
-    --accent: #b91c1c;
-    --accent-soft: #f7ecea;
-    --brown: #7c5a43;
-    --border: #e8e2dc;
+    --bg: #757579;            /* nardo gray */
+    --panel: #7e7e82;
+    --text: #f7f6f4;
+    --muted: #d4d4cf;
+    --accent: #b3261e;        /* red */
+    --accent-bright: #f0a29b; /* readable red for text on gray */
+    --accent-soft: #858589;
+    --brown: #d9c8b6;         /* light warm brown */
+    --black: #2b2b2e;
+    --border: #5f5f63;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1917;
-      --panel: #252019;
-      --text: #e7e5e4;
-      --muted: #a8a29e;
-      --accent: #f87171;
-      --accent-soft: #3a2723;
-      --brown: #b99a80;
-      --border: #362f2a;
+      --bg: #434346;
+      --panel: #4d4d51;
+      --text: #e9e8e6;
+      --muted: #b8b6b1;
+      --accent: #e05d55;
+      --accent-bright: #e5736b;
+      --accent-soft: #58585c;
+      --brown: #c9ac92;
+      --black: #1f1f22;
+      --border: #38383c;
     }
   }
   * { box-sizing: border-box; }
@@ -38,7 +42,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 1.05rem;
     line-height: 1.7;
-    border-top: 4px solid var(--accent);
+    border-top: 4px solid var(--black);
     -webkit-font-smoothing: antialiased;
   }
   main { max-width: 48rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
@@ -63,7 +67,7 @@
   }
   .work h3 { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 620; }
   .work h3 a { color: var(--text); text-decoration: none; }
-  .work h3 a:hover { color: var(--accent); }
+  .work h3 a:hover { color: var(--accent-bright); }
   .work p { margin: 0; color: var(--muted); font-size: 0.98rem; }
   .badge {
     font-size: 0.68rem;
@@ -78,7 +82,7 @@
     vertical-align: 0.15em;
     margin-left: 0.5rem;
   }
-  .badge.live { color: var(--accent); border-color: var(--accent); }
+  .badge.live { color: var(--accent-bright); border-color: var(--accent); }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
   .card {
     display: block;
@@ -101,17 +105,18 @@
   }
   .card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 620; line-height: 1.35; }
   .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .card-cta { color: var(--accent); font-weight: 600; font-size: 0.9rem; display: inline-block; margin-top: 0.7rem; }
+  .card-cta { color: var(--accent-bright); font-weight: 650; font-size: 0.9rem; display: inline-block; margin-top: 0.7rem; }
   .skills { color: var(--muted); font-size: 0.98rem; }
   .skills li { display: inline; }
   .skills li:not(:last-child)::after { content: " · "; color: var(--border); }
   a {
-    color: var(--accent);
+    color: var(--text);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
   }
-  a:hover { text-decoration-thickness: 2px; }
+  a:hover { color: var(--accent-bright); text-decoration-thickness: 2px; }
   .links li { margin-bottom: 0.35rem; }
   .open { color: var(--muted); font-size: 0.98rem; margin-top: 1.25rem; }
   footer {
@@ -235,9 +240,9 @@ communicate research findings in an accessible manner.
 
   <section id="elsewhere">
     <h2>Elsewhere</h2>
-    <!-- LinkedIn: <li><a href="https://www.linkedin.com/in/YOUR-HANDLE/">LinkedIn</a></li> -->
-    <!-- Email:   <li><a href="mailto:YOU@EXAMPLE.COM">Email</a></li> -->
+    <!-- Email: <li><a href="mailto:YOU@EXAMPLE.COM">Email</a></li> -->
     <ul class="links">
+      <li><a href="https://www.linkedin.com/in/raghu-ramesh">LinkedIn</a></li>
       <li><a href="https://github.com/rramesh-git">GitHub</a></li>
     </ul>
     <p class="open">Open to data science and bioinformatics roles in industry.</p>
