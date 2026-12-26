@@ -1,0 +1,124 @@
+/* Raghu's theme: high-contrast modern, red accent on white/near-black.
+   Loaded after styles.css so it overrides the template brand without
+   touching the third-party file's structure. */
+
+a { color: #dc2626; }
+a:hover, a:focus { color: #b91c1c; }
+
+/* portfolio filter buttons (unstyled in the stock template) */
+#filter ul { list-style: none; padding: 0; }
+#filter ul li { display: inline-block; margin: 0 6px 10px 0; }
+.btn-theme {
+  display: inline-block;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+  border-radius: 4px;
+  padding: 5px 14px;
+  font-size: 13px;
+  text-decoration: none;
+}
+.btn-theme:hover, .btn-theme:focus {
+  background: #b91c1c;
+  color: #ffffff;
+  text-decoration: none;
+}
+.btn-theme.current { background: #b91c1c; border-color: #b91c1c; }
+
+/* banner text legibility over the shoreline panorama */
+.banner-container::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.05) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.banner-content .heroText h2,
+.banner-content .heroText .caption {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+.banner-content .heroText .caption {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---- neuron graphic: palette scoped to the SVG (brown lives only here) ---- */
+.hero-art {
+  --brown: #8a664a; --accent-soft: #f2e8de; --accent: #dc2626; --muted: #52525b;
+  width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto;
+  filter: drop-shadow(0 2px 18px rgba(220, 38, 38, 0.18));
+}
+.hero-art .dendrites, .hero-art .soma { animation: fade-in 0.9s ease both; }
+.hero-art .nodes circle {
+  transform-box: fill-box; transform-origin: center;
+  animation: fire 3s ease-in-out infinite;
+}
+.hero-art .nodes circle:nth-child(2) { animation-delay: 0.25s; }
+.hero-art .nodes circle:nth-child(3) { animation-delay: 0.5s; }
+.hero-art .nodes circle:nth-child(4) { animation-delay: 0.75s; }
+.hero-art .pulse { animation: travel 3.2s linear infinite; }
+.hero-art .bars rect {
+  transform-box: fill-box; transform-origin: bottom;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.hero-art .bars rect:nth-child(2) { animation-delay: 0.52s; }
+.hero-art .bars rect:nth-child(3) { animation-delay: 0.58s; }
+.hero-art .bars rect:nth-child(4) { animation-delay: 0.64s; }
+.hero-art .bars rect:nth-child(5) { animation-delay: 0.70s; }
+.hero-art .bars rect:nth-child(6) { animation-delay: 0.76s; }
+.hero-art .trend {
+  stroke-dasharray: 110; stroke-dashoffset: 110;
+  animation: draw 0.9s 1.05s ease-out forwards;
+}
+.hero-art .points circle {
+  transform-box: fill-box; transform-origin: center;
+  animation: pop 0.3s ease-out both;
+}
+.hero-art .points circle:nth-child(2) { animation-delay: 1.2s; }
+.hero-art .points circle:nth-child(3) { animation-delay: 1.3s; }
+.hero-art .points circle:nth-child(4) { animation-delay: 1.4s; }
+.hero-art .points circle:nth-child(5) { animation-delay: 1.5s; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fire {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  8% { opacity: 0.45; transform: scale(1.7); }
+  16% { opacity: 1; transform: scale(1); }
+}
+@keyframes travel { from { stroke-dashoffset: 256; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-art .trend { stroke-dashoffset: 0; }
+  .hero-art .pulse { display: none; }
+}
+
+/* ---- dark mode ---- */
+@media (prefers-color-scheme: dark) {
+  .hero-art { --brown: #b08a6a; --accent-soft: #221a13; --accent: #ef4444; --muted: #a1a1aa; }
+  body { background: #0b0b0d; color: #fafafa; }
+  .secPad, section.white, #introText { background: #0b0b0d; color: #fafafa; }
+  #introText h1, .heading h2, .txtHead h2, .txtHead h3,
+  .chart-text h4, .chart-text p, .skilltitle b, .experience-details h4,
+  .experience-details h5, .experience-details span, .experience-details .col-md-7,
+  address { color: #fafafa; }
+  p, .tileBox p, #skills p, #contactUs .heading p, #portfolio .heading p {
+    color: #d4d4d8;
+  }
+  .heading p { color: #a1a1aa; }
+  .progress { background-color: #27272a; }
+  a { color: #ef4444; }
+  a:hover, a:focus { color: #fca5a5; }
+  .copyright { background: #141417; color: #a1a1aa; }
+  .copyright a { color: #f87171; }
+  .banner-content .heroText h2 { color: #ffffff; }
+  .topHome { color: #f87171; }
+  .skillBox .diagram span { color: #fafafa !important; }
+  .btn-theme { background: #ef4444; border-color: #ef4444; }
+  .btn-theme:hover, .btn-theme:focus, .btn-theme.current { background: #fca5a5; border-color: #fca5a5; color: #0b0b0d; }
+}
