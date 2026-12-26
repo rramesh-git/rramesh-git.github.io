@@ -5,23 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raghu Ramesh - Data Scientist</title>
 <meta name="description" content="Raghu Ramesh is a data scientist with a PhD in comparative biomedical science, building bioinformatics pipelines, statistics, and machine learning tools for biological data.">
-<meta name="theme-color" content="#0f766e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ERR%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#b91c1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b91c1c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ERR%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #fafaf9;
-    --text: #1c1917;
-    --muted: #57534e;
-    --accent: #0f766e;
-    --border: #e7e5e4;
+    --bg: #fbf9f7;
+    --panel: #ffffff;
+    --text: #292524;
+    --muted: #6b6560;
+    --accent: #b91c1c;
+    --accent-soft: #f7ecea;
+    --brown: #7c5a43;
+    --border: #e8e2dc;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141210;
+      --bg: #1c1917;
+      --panel: #252019;
       --text: #e7e5e4;
       --muted: #a8a29e;
-      --accent: #2dd4bf;
-      --border: #2e2a27;
+      --accent: #f87171;
+      --accent-soft: #3a2723;
+      --brown: #b99a80;
+      --border: #362f2a;
     }
   }
   * { box-sizing: border-box; }
@@ -35,14 +41,16 @@
     border-top: 4px solid var(--accent);
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+  main { max-width: 48rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+  .hero { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   h1 { font-size: 2.1rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 0.25rem; }
-  .tagline { color: var(--muted); margin: 0 0 1rem; }
+  .tagline { color: var(--muted); margin: 0; }
+  .hero-art { width: 380px; max-width: 100%; height: auto; flex-shrink: 0; }
   h2 {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: var(--muted);
+    color: var(--brown);
     margin: 3rem 0 1rem;
     font-weight: 600;
   }
@@ -54,6 +62,8 @@
     margin-bottom: 1.5rem;
   }
   .work h3 { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 620; }
+  .work h3 a { color: var(--text); text-decoration: none; }
+  .work h3 a:hover { color: var(--accent); }
   .work p { margin: 0; color: var(--muted); font-size: 0.98rem; }
   .badge {
     font-size: 0.68rem;
@@ -69,6 +79,29 @@
     margin-left: 0.5rem;
   }
   .badge.live { color: var(--accent); border-color: var(--accent); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .card {
+    display: block;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem 1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-kicker {
+    color: var(--brown);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+  }
+  .card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 620; line-height: 1.35; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .card-cta { color: var(--accent); font-weight: 600; font-size: 0.9rem; display: inline-block; margin-top: 0.7rem; }
   .skills { color: var(--muted); font-size: 0.98rem; }
   .skills li { display: inline; }
   .skills li:not(:last-child)::after { content: " · "; color: var(--border); }
@@ -92,9 +125,54 @@
 </head>
 <body>
 <main>
-  <header>
-    <h1>Raghu Ramesh</h1>
-    <p class="tagline">Data scientist &middot; Neuroscientist &middot; Molecular Biologist </p>
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Raghu Ramesh</h1>
+      <p class="tagline">Data scientist &middot; Neuroscientist &middot; Molecular Biologist</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 220" role="img" aria-label="A myelinated neuron whose axon becomes a rising data chart: from neuroscience to data science">
+      <g fill="none" stroke="var(--brown)" stroke-width="2" stroke-linecap="round">
+        <path d="M52 100 C34 74 24 62 10 48"/>
+        <path d="M54 126 C38 150 30 166 16 182"/>
+        <path d="M62 96 C58 70 66 58 78 40"/>
+        <path d="M92 115 L282 115"/>
+        <path d="M282 115 C296 115 302 110 308 100"/>
+      </g>
+      <g fill="var(--brown)" opacity="0.9">
+        <rect x="102" y="105" width="34" height="20" rx="10"/>
+        <rect x="152" y="105" width="34" height="20" rx="10"/>
+        <rect x="202" y="105" width="34" height="20" rx="10"/>
+        <rect x="252" y="105" width="30" height="20" rx="10"/>
+      </g>
+      <g fill="var(--accent)">
+        <circle cx="149" cy="115" r="3.2"/>
+        <circle cx="199" cy="115" r="3.2"/>
+        <circle cx="249" cy="115" r="3.2"/>
+        <circle cx="288" cy="115" r="3.2"/>
+      </g>
+      <circle cx="70" cy="115" r="22" fill="var(--accent-soft)" stroke="var(--brown)" stroke-width="2"/>
+      <circle cx="70" cy="115" r="8" fill="var(--brown)" opacity="0.55"/>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.2" opacity="0.6">
+        <path d="M306 60 L306 148" opacity="0.4"/>
+        <path d="M306 148 L412 148" stroke-dasharray="3 5"/>
+      </g>
+      <g fill="var(--muted)" opacity="0.3">
+        <rect x="322" y="122" width="9" height="26" rx="2"/>
+        <rect x="337" y="108" width="9" height="40" rx="2"/>
+        <rect x="352" y="114" width="9" height="34" rx="2"/>
+        <rect x="367" y="94" width="9" height="54" rx="2"/>
+        <rect x="382" y="102" width="9" height="46" rx="2"/>
+        <rect x="397" y="80" width="9" height="68" rx="2"/>
+      </g>
+      <polyline points="312 100 332 92 356 100 380 76 406 66" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="var(--accent)">
+        <circle cx="312" cy="100" r="3.2"/>
+        <circle cx="332" cy="92" r="3.2"/>
+        <circle cx="356" cy="100" r="3.2"/>
+        <circle cx="380" cy="76" r="3.2"/>
+        <circle cx="406" cy="66" r="3.2"/>
+      </g>
+    </svg>
   </header>
 
   <section id="about">
@@ -119,6 +197,26 @@ communicate research findings in an accessible manner.
       </li>
     </ul>
     <p class="open">Code and notebooks live on <a href="https://github.com/rramesh-git">GitHub</a>.</p>
+  </section>
+
+  <section id="featured">
+    <h2>Featured</h2>
+    <div class="cards">
+      <a class="card" href="https://waisman.wiscweb.wisc.edu/2022/09/16/cells-with-a-superhero-alter-ego-schwann-cells-transform-into-repair-cells-after-nerve-injury-with-help-of-transcription-factor-jun-and-sonic-hedgehog-gene/">
+        <div class="card-kicker">Waisman Center &middot; UW&ndash;Madison</div>
+        <h3>Cells with a superhero alter ego</h3>
+        <p>First-author study on how Schwann cells transform into repair cells after nerve
+           injury, driven by the transcription factor JUN and the Sonic Hedgehog gene.</p>
+        <span class="card-cta">Read the article &rarr;</span>
+      </a>
+      <a class="card" href="https://neuronline.sfn.org/scientific-research/21-jneurosci-spotlight-jun-regulation-of-injury-induced-enhancers-in-schwann-cells">
+        <div class="card-kicker">Neuro Current &middot; An SfN Journals Podcast</div>
+        <h3>JUN Regulation of Injury-Induced Enhancers in Schwann Cells</h3>
+        <p>JNeurosci Spotlight interview on the injury-induced enhancer work with
+           Raghu Ramesh and John Svaren.</p>
+        <span class="card-cta">Listen to the interview (36 min) &rarr;</span>
+      </a>
+    </div>
   </section>
 
   <section id="skills">
