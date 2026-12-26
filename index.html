@@ -29,7 +29,6 @@
       --black: #000000;
       --border: #27272a;
     }
-    .hero-art { --brown: #b08a6a; --accent-soft: #221a13; }
   }
   * { box-sizing: border-box; }
   body {
@@ -47,6 +46,9 @@
   h1 { font-size: 2.1rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 0.25rem; }
   .tagline { color: var(--muted); margin: 0; }
   .hero-art { width: 380px; max-width: 100%; height: auto; flex-shrink: 0; margin-inline: auto; --brown: #8a664a; --accent-soft: #f2e8de; }
+  @media (prefers-color-scheme: dark) {
+    .hero-art { --brown: #b08a6a; --accent-soft: #221a13; }
+  }
   h2 {
     font-size: 0.8rem;
     text-transform: uppercase;
